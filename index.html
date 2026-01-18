@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IronPulse Fitness & Training Hub</title>
+    
+    <!-- Tailwind CSS (via CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind Configuration -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              display: ['Oswald', 'sans-serif'],
+            },
+            colors: {
+              brand: {
+                red: '#FF1F1F',
+                dark: '#0A0A0A',
+                gray: '#1A1A1A'
+              }
+            },
+            keyframes: {
+              fadeInUp: {
+                '0%': { opacity: '0', transform: 'translateY(20px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              }
+            },
+            animation: {
+              'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      /* Custom scrollbar for dark theme */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #0A0A0A;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #333;
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #FF1F1F;
+      }
+      
+      .delay-100 { animation-delay: 100ms; }
+      .delay-200 { animation-delay: 200ms; }
+      .delay-300 { animation-delay: 300ms; }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0"
+  }
+}
+</script>
+</head>
+<body class="bg-brand-dark text-white antialiased">
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-transparent py-6">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <a href="#" class="flex items-center gap-2 group">
+                <i data-lucide="dumbbell" class="w-8 h-8 text-brand-red group-hover:rotate-12 transition-transform"></i>
+                <span class="text-2xl font-display font-bold italic tracking-tighter text-white">
+                    IRON<span class="text-brand-red">PULSE</span>
+                </span>
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#home" class="text-sm font-bold uppercase tracking-widest text-gray-300 hover:text-brand-red transition-colors">Home</a>
+                <a href="#programs" class="text-sm font-bold uppercase tracking-widest text-gray-300 hover:text-brand-red transition-colors">Programs</a>
+                <a href="#trainers" class="text-sm font-bold uppercase tracking-widest text-gray-300 hover:text-brand-red transition-colors">Trainers</a>
+                <a href="#why-us" class="text-sm font-bold uppercase tracking-widest text-gray-300 hover:text-brand-red transition-colors">Why Us</a>
+                <a href="#contact" class="text-sm font-bold uppercase tracking-widest text-gray-300 hover:text-brand-red transition-colors">Contact</a>
+                <a href="#contact" class="px-6 py-2 bg-brand-red text-white font-display font-bold uppercase text-sm tracking-wider hover:bg-red-700 transition-colors skew-x-[-12deg]">
+                    <span class="block skew-x-[12deg]">Join Now</span>
+                </a>
+            </div>
+
+            <!-- Mobile Toggle -->
+            <button id="mobile-menu-btn" class="md:hidden text-white p-2">
+                <i id="menu-icon" data-lucide="menu" class="w-8 h-8"></i>
+                <i id="close-icon" data-lucide="x" class="w-8 h-8 hidden"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-brand-gray border-t border-gray-800 shadow-xl">
+            <div class="flex flex-col p-6 gap-6 items-center">
+                <a href="#home" class="mobile-link text-lg font-display font-bold text-white hover:text-brand-red uppercase tracking-widest">Home</a>
+                <a href="#programs" class="mobile-link text-lg font-display font-bold text-white hover:text-brand-red uppercase tracking-widest">Programs</a>
+                <a href="#trainers" class="mobile-link text-lg font-display font-bold text-white hover:text-brand-red uppercase tracking-widest">Trainers</a>
+                <a href="#why-us" class="mobile-link text-lg font-display font-bold text-white hover:text-brand-red uppercase tracking-widest">Why Us</a>
+                <a href="#contact" class="mobile-link text-lg font-display font-bold text-white hover:text-brand-red uppercase tracking-widest">Contact</a>
+                <a href="#contact" class="mobile-link w-full max-w-xs px-6 py-3 bg-brand-red text-white font-display font-bold uppercase text-center tracking-wider hover:bg-red-700 transition-colors">
+                    Join Now
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex flex-col justify-between overflow-hidden">
+        <!-- Background Image with Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img 
+                src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=2070&auto=format&fit=crop" 
+                alt="Dark Gym Background" 
+                class="w-full h-full object-cover"
+            />
+            <div class="absolute inset-0 bg-gradient-to-r from-black via-black/70 to-transparent"></div>
+        </div>
+
+        <!-- Spacer for fixed nav -->
+        <div class="w-full h-20"></div>
+
+        <div class="container mx-auto px-6 relative z-10 flex-grow flex flex-col justify-center py-12">
+            <div class="max-w-3xl">
+                <div class="flex items-center gap-4 mb-6 animate-fade-in-up">
+                    <span class="h-[2px] w-12 bg-brand-red"></span>
+                    <span class="text-brand-red font-bold uppercase tracking-[0.2em]">Welcome to IronPulse</span>
+                </div>
+                
+                <h1 class="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-display font-bold text-white uppercase italic leading-none mb-8 animate-fade-in-up delay-100">
+                    Build <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-red to-red-500">Strength</span>.<br />
+                    Build <span class="text-white">Discipline</span>.
+                </h1>
+                
+                <p class="text-gray-400 text-lg md:text-xl max-w-xl mb-10 leading-relaxed animate-fade-in-up delay-200">
+                    Forging elite fitness in Indiranagar. State-of-the-art equipment, world-class trainers, and a community that never quits. Your transformation starts here.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 animate-fade-in-up delay-300">
+                    <a href="#contact" class="px-8 py-3 font-display font-bold tracking-wider uppercase transition-all duration-300 transform hover:-translate-y-1 flex items-center justify-center gap-2 bg-brand-red text-white hover:bg-red-700 shadow-[0_0_20px_rgba(255,31,31,0.3)] hover:shadow-[0_0_30px_rgba(255,31,31,0.6)]">
+                        Start Your Journey <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </a>
+                    <button class="px-8 py-3 font-display font-bold tracking-wider uppercase transition-all duration-300 transform hover:-translate-y-1 flex items-center justify-center gap-2 border-2 border-white text-white hover:bg-white hover:text-black">
+                        <i data-lucide="play" class="w-5 h-5 fill-current"></i> Watch Video
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats ticker at bottom -->
+        <div class="w-full border-t border-white/10 bg-black/50 backdrop-blur-sm relative z-20">
+            <div class="container mx-auto px-6 py-6 flex flex-col md:flex-row justify-between items-center gap-8 text-white">
+                <div class="flex gap-4 items-center">
+                    <span class="text-4xl font-display font-bold text-brand-red">500+</span>
+                    <span class="text-sm font-bold uppercase text-gray-400 leading-tight">Active<br/>Members</span>
+                </div>
+                <div class="h-12 w-[1px] bg-white/10 hidden md:block"></div>
+                <div class="flex gap-4 items-center">
+                    <span class="text-4xl font-display font-bold text-brand-red">15+</span>
+                    <span class="text-sm font-bold uppercase text-gray-400 leading-tight">Expert<br/>Trainers</span>
+                </div>
+                <div class="h-12 w-[1px] bg-white/10 hidden md:block"></div>
+                <div class="flex gap-4 items-center">
+                    <span class="text-4xl font-display font-bold text-brand-red">24/7</span>
+                    <span class="text-sm font-bold uppercase text-gray-400 leading-tight">Gym<br/>Access</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs Section -->
+    <section id="programs" class="py-24 bg-brand-gray relative">
+        <div class="container mx-auto px-6">
+            <div class="mb-12 text-left">
+                <h3 class="text-brand-red font-display font-bold uppercase tracking-widest mb-2">Push Your Limits</h3>
+                <h2 class="text-4xl md:text-5xl font-display font-bold text-white uppercase italic">Our Programs</h2>
+                <div class="w-24 h-1 bg-brand-red mt-4"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Program 1 -->
+                <div class="group relative h-[400px] overflow-hidden rounded-sm cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1000&auto=format&fit=crop" alt="Heavy Lifting" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent opacity-90 transition-opacity group-hover:opacity-100"></div>
+                    <div class="absolute bottom-0 left-0 p-6 translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                        <div class="h-1 w-12 bg-brand-red mb-4"></div>
+                        <h3 class="text-2xl font-display font-bold text-white uppercase italic mb-2">Heavy Lifting</h3>
+                        <p class="text-gray-300 text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100">Build raw strength and mass with our Olympic-grade free weights and power racks.</p>
+                    </div>
+                </div>
+                <!-- Program 2 -->
+                <div class="group relative h-[400px] overflow-hidden rounded-sm cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1601422407692-ec4eeec1d9b3?q=80&w=1000&auto=format&fit=crop" alt="HIIT & Cardio" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent opacity-90 transition-opacity group-hover:opacity-100"></div>
+                    <div class="absolute bottom-0 left-0 p-6 translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                        <div class="h-1 w-12 bg-brand-red mb-4"></div>
+                        <h3 class="text-2xl font-display font-bold text-white uppercase italic mb-2">HIIT & Cardio</h3>
+                        <p class="text-gray-300 text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100">Torch calories and boost endurance with high-intensity interval training sessions.</p>
+                    </div>
+                </div>
+                <!-- Program 3 -->
+                <div class="group relative h-[400px] overflow-hidden rounded-sm cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?q=80&w=1000&auto=format&fit=crop" alt="CrossFit Zone" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent opacity-90 transition-opacity group-hover:opacity-100"></div>
+                    <div class="absolute bottom-0 left-0 p-6 translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                        <div class="h-1 w-12 bg-brand-red mb-4"></div>
+                        <h3 class="text-2xl font-display font-bold text-white uppercase italic mb-2">CrossFit Zone</h3>
+                        <p class="text-gray-300 text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100">Functional fitness that prepares you for anything. Rope climbs, box jumps, and more.</p>
+                    </div>
+                </div>
+                <!-- Program 4 -->
+                <div class="group relative h-[400px] overflow-hidden rounded-sm cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=1000&auto=format&fit=crop" alt="Personal Training" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent opacity-90 transition-opacity group-hover:opacity-100"></div>
+                    <div class="absolute bottom-0 left-0 p-6 translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                        <div class="h-1 w-12 bg-brand-red mb-4"></div>
+                        <h3 class="text-2xl font-display font-bold text-white uppercase italic mb-2">Personal Training</h3>
+                        <p class="text-gray-300 text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100">1-on-1 coaching customized to your specific goals, body type, and schedule.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Us Section -->
+    <section id="why-us" class="py-24 bg-neutral-900 relative overflow-hidden">
+        <!-- Abstract Background Element -->
+        <div class="absolute top-0 right-0 w-1/2 h-full bg-brand-red/5 skew-x-12 pointer-events-none"></div>
+
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="flex flex-col lg:flex-row gap-16 items-center">
+                <div class="lg:w-1/2">
+                    <div class="relative">
+                        <div class="absolute -top-4 -left-4 w-24 h-24 border-t-4 border-l-4 border-brand-red"></div>
+                        <img src="https://images.unsplash.com/photo-1599058945522-28d584b6f0ff?q=80&w=1000&auto=format&fit=crop" alt="Gym interior" class="w-full h-auto shadow-2xl grayscale hover:grayscale-0 transition-all duration-500" />
+                        <div class="absolute -bottom-4 -right-4 w-24 h-24 border-b-4 border-r-4 border-brand-red"></div>
+                    </div>
+                </div>
+
+                <div class="lg:w-1/2">
+                    <h3 class="text-brand-red font-display font-bold uppercase tracking-widest mb-2">Why Choose Us</h3>
+                    <h2 class="text-4xl font-display font-bold text-white uppercase italic mb-8">Forge Your Legacy</h2>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                        <!-- Feature 1 -->
+                        <div class="flex flex-col gap-3">
+                            <div class="w-12 h-12 bg-brand-gray flex items-center justify-center border border-brand-red/30">
+                                <i data-lucide="dumbbell" class="text-brand-red w-6 h-6"></i>
+                            </div>
+                            <h4 class="text-xl font-display font-bold text-white uppercase">Premium Equipment</h4>
+                            <p class="text-gray-400 text-sm leading-relaxed">Train with the best. We feature imported Hammer Strength and Rogue Fitness gear.</p>
+                        </div>
+                        <!-- Feature 2 -->
+                        <div class="flex flex-col gap-3">
+                            <div class="w-12 h-12 bg-brand-gray flex items-center justify-center border border-brand-red/30">
+                                <i data-lucide="shield-check" class="text-brand-red w-6 h-6"></i>
+                            </div>
+                            <h4 class="text-xl font-display font-bold text-white uppercase">Ultra Hygienic</h4>
+                            <p class="text-gray-400 text-sm leading-relaxed">We prioritize your health with hourly sanitization and air purification systems.</p>
+                        </div>
+                        <!-- Feature 3 -->
+                        <div class="flex flex-col gap-3">
+                            <div class="w-12 h-12 bg-brand-gray flex items-center justify-center border border-brand-red/30">
+                                <i data-lucide="users" class="text-brand-red w-6 h-6"></i>
+                            </div>
+                            <h4 class="text-xl font-display font-bold text-white uppercase">Motivating Community</h4>
+                            <p class="text-gray-400 text-sm leading-relaxed">Join a tribe of like-minded individuals who push each other to be better every day.</p>
+                        </div>
+                        <!-- Feature 4 -->
+                        <div class="flex flex-col gap-3">
+                            <div class="w-12 h-12 bg-brand-gray flex items-center justify-center border border-brand-red/30">
+                                <i data-lucide="trophy" class="text-brand-red w-6 h-6"></i>
+                            </div>
+                            <h4 class="text-xl font-display font-bold text-white uppercase">Proven Results</h4>
+                            <p class="text-gray-400 text-sm leading-relaxed">Our science-based programming ensures you hit your goals, no guesswork involved.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trainers Section -->
+    <section id="trainers" class="py-24 bg-brand-dark">
+        <div class="container mx-auto px-6">
+            <div class="mb-12 text-center">
+                <h3 class="text-brand-red font-display font-bold uppercase tracking-widest mb-2">Learn from the Best</h3>
+                <h2 class="text-4xl md:text-5xl font-display font-bold text-white uppercase italic">Expert Trainers</h2>
+                <div class="w-24 h-1 bg-brand-red mt-4 mx-auto"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 mt-12">
+                <!-- Trainer 1 -->
+                <div class="group relative">
+                    <div class="overflow-hidden rounded-sm relative h-[500px] border-b-4 border-brand-red">
+                        <div class="absolute inset-0 bg-brand-red/20 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <img src="https://images.unsplash.com/photo-1568602471122-7832951cc4c5?q=80&w=1000&auto=format&fit=crop" alt="Vikram Singh" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 grayscale group-hover:grayscale-0" />
+                        <div class="absolute top-4 right-4 z-20 flex flex-col gap-4 translate-x-12 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 transition-all duration-300">
+                            <a href="#" class="p-2 bg-white text-black hover:bg-brand-red hover:text-white transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                            <a href="#" class="p-2 bg-white text-black hover:bg-brand-red hover:text-white transition-colors"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                            <a href="#" class="p-2 bg-white text-black hover:bg-brand-red hover:text-white transition-colors"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+                        </div>
+                    </div>
+                    <div class="pt-6 text-center">
+                        <h3 class="text-2xl font-display font-bold text-white uppercase tracking-wider">Vikram Singh</h3>
+                        <p class="text-brand-red font-bold text-sm uppercase tracking-widest mt-1 mb-2">Head Coach</p>
+                        <p class="text-gray-500 text-sm">Hypertrophy & Strength</p>
+                    </div>
+                </div>
+                <!-- Trainer 2 -->
+                <div class="group relative">
+                    <div class="overflow-hidden rounded-sm relative h-[500px] border-b-4 border-brand-red">
+                        <div class="absolute inset-0 bg-brand-red/20 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=1000&auto=format&fit=crop" alt="Priya Sharma" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 grayscale group-hover:grayscale-0" />
+                        <div class="absolute top-4 right-4 z-20 flex flex-col gap-4 translate-x-12 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 transition-all duration-300">
+                            <a href="#" class="p-2 bg-white text-black hover:bg-brand-red hover:text-white transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                            <a href="#" class="p-2 bg-white text-black hover:bg-brand-red hover:text-white transition-colors"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                            <a href="#" class="p-2 bg-white text-black hover:bg-brand-red hover:text-white transition-colors"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+                        </div>
+                    </div>
+                    <div class="pt-6 text-center">
+                        <h3 class="text-2xl font-display font-bold text-white uppercase tracking-wider">Priya Sharma</h3>
+                        <p class="text-brand-red font-bold text-sm uppercase tracking-widest mt-1 mb-2">Lead Trainer</p>
+                        <p class="text-gray-500 text-sm">Functional Training & Yoga</p>
+                    </div>
+                </div>
+                <!-- Trainer 3 -->
+                <div class="group relative">
+                    <div class="overflow-hidden rounded-sm relative h-[500px] border-b-4 border-brand-red">
+                        <div class="absolute inset-0 bg-brand-red/20 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=1000&auto=format&fit=crop" alt="Rahul Desai" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 grayscale group-hover:grayscale-0" />
+                        <div class="absolute top-4 right-4 z-20 flex flex-col gap-4 translate-x-12 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 transition-all duration-300">
+                             <a href="#" class="p-2 bg-white text-black hover:bg-brand-red hover:text-white transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                             <a href="#" class="p-2 bg-white text-black hover:bg-brand-red hover:text-white transition-colors"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                             <a href="#" class="p-2 bg-white text-black hover:bg-brand-red hover:text-white transition-colors"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+                        </div>
+                    </div>
+                    <div class="pt-6 text-center">
+                        <h3 class="text-2xl font-display font-bold text-white uppercase tracking-wider">Rahul Desai</h3>
+                        <p class="text-brand-red font-bold text-sm uppercase tracking-widest mt-1 mb-2">CrossFit Expert</p>
+                        <p class="text-gray-500 text-sm">Endurance & Agility</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-24 bg-brand-dark bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-display font-bold text-white uppercase italic">Member Stories</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <!-- Testimonial 1 -->
+                <div class="bg-brand-gray p-8 border border-gray-800 relative hover:border-brand-red transition-colors group">
+                    <i data-lucide="quote" class="absolute top-6 right-6 text-brand-red/20 w-12 h-12 group-hover:text-brand-red/40 transition-colors"></i>
+                    <div class="flex items-center gap-4 mb-6">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop" alt="Amit Kumar" class="w-16 h-16 rounded-full object-cover border-2 border-brand-red" />
+                        <div>
+                            <h4 class="text-white font-bold font-display uppercase tracking-wide">Amit Kumar</h4>
+                            <p class="text-brand-red text-xs uppercase font-bold">Software Engineer</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 italic leading-relaxed">"I lost 15kg in 6 months thanks to the dedicated coaches at IronPulse. The atmosphere is electric!"</p>
+                </div>
+                <!-- Testimonial 2 -->
+                <div class="bg-brand-gray p-8 border border-gray-800 relative hover:border-brand-red transition-colors group">
+                     <i data-lucide="quote" class="absolute top-6 right-6 text-brand-red/20 w-12 h-12 group-hover:text-brand-red/40 transition-colors"></i>
+                    <div class="flex items-center gap-4 mb-6">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&h=400&fit=crop" alt="Sneha Patel" class="w-16 h-16 rounded-full object-cover border-2 border-brand-red" />
+                        <div>
+                            <h4 class="text-white font-bold font-display uppercase tracking-wide">Sneha Patel</h4>
+                            <p class="text-brand-red text-xs uppercase font-bold">Architect</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 italic leading-relaxed">"The CrossFit program completely changed my endurance. Best gym in Bangalore, hands down."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-neutral-900 border-t border-gray-800">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                <!-- Contact Info -->
+                <div>
+                    <h3 class="text-brand-red font-display font-bold uppercase tracking-widest mb-2">Visit Us</h3>
+                    <h2 class="text-5xl font-display font-bold text-white uppercase italic mb-8">Get In Touch</h2>
+                    <p class="text-gray-400 mb-10 max-w-md">
+                        Ready to transform? Drop by for a free consultation or send us a message. No excuses.
+                    </p>
+
+                    <div class="flex flex-col gap-6 mb-10">
+                        <div class="flex items-start gap-4">
+                            <div class="bg-brand-gray p-3 rounded-sm text-brand-red">
+                                <i data-lucide="map-pin" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-bold uppercase mb-1">Location</h4>
+                                <p class="text-gray-400">#123, 4th Cross, Fitness Lane,<br/>Indiranagar, Bangalore - 560038</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center gap-4">
+                            <div class="bg-brand-gray p-3 rounded-sm text-brand-red">
+                                <i data-lucide="phone" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-bold uppercase mb-1">Call Us</h4>
+                                <p class="text-gray-400">+91 98765 43210</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-4">
+                            <div class="bg-brand-gray p-3 rounded-sm text-brand-red">
+                                <i data-lucide="mail" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-bold uppercase mb-1">Email</h4>
+                                <p class="text-gray-400">contact@ironpulse.fitness</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Timings -->
+                    <div class="bg-brand-gray p-8 border-l-4 border-brand-red">
+                        <div class="flex items-center gap-3 mb-4">
+                            <i data-lucide="clock" class="text-brand-red w-6 h-6"></i>
+                            <h4 class="text-xl text-white font-display font-bold uppercase">Opening Hours</h4>
+                        </div>
+                        <ul class="space-y-2 text-gray-400">
+                            <li class="flex justify-between"><span>Mon - Fri:</span> <span class="text-white font-bold">5:00 AM - 11:00 PM</span></li>
+                            <li class="flex justify-between"><span>Saturday:</span> <span class="text-white font-bold">6:00 AM - 10:00 PM</span></li>
+                            <li class="flex justify-between"><span>Sunday:</span> <span class="text-white font-bold">8:00 AM - 2:00 PM</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Form -->
+                <div class="bg-white p-6 md:p-12 rounded-sm shadow-2xl relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-gray-100 -mr-12 -mt-12 rounded-full z-0"></div>
+                    <h3 class="text-3xl font-display font-bold text-black uppercase italic mb-6 relative z-10">Book a Free Trial</h3>
+                    <form class="flex flex-col gap-4 relative z-10" onsubmit="event.preventDefault()">
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 uppercase mb-2">Name</label>
+                            <input type="text" class="w-full bg-gray-100 border-none p-4 text-black font-bold focus:ring-2 focus:ring-brand-red outline-none" placeholder="JOHN DOE" />
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 uppercase mb-2">Phone</label>
+                            <input type="tel" class="w-full bg-gray-100 border-none p-4 text-black font-bold focus:ring-2 focus:ring-brand-red outline-none" placeholder="+91" />
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 uppercase mb-2">Goal</label>
+                            <select class="w-full bg-gray-100 border-none p-4 text-black font-bold focus:ring-2 focus:ring-brand-red outline-none">
+                                <option>Weight Loss</option>
+                                <option>Muscle Gain</option>
+                                <option>General Fitness</option>
+                                <option>CrossFit</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="mt-4 w-full justify-center px-8 py-3 font-display font-bold tracking-wider uppercase transition-all duration-300 transform hover:-translate-y-1 flex items-center gap-2 bg-brand-red text-white hover:bg-red-700 shadow-[0_0_20px_rgba(255,31,31,0.3)] hover:shadow-[0_0_30px_rgba(255,31,31,0.6)]">
+                            Submit Request
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="bg-black text-white pt-16 pb-8 border-t border-gray-900">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-12 gap-8">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="dumbbell" class="w-10 h-10 text-brand-red"></i>
+                    <span class="text-3xl font-display font-bold italic tracking-tighter">
+                        IRON<span class="text-brand-red">PULSE</span>
+                    </span>
+                </div>
+                <div class="flex gap-6">
+                    <a href="#" class="w-10 h-10 rounded-full bg-gray-900 flex items-center justify-center hover:bg-brand-red transition-colors text-white">
+                        <i data-lucide="instagram" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-gray-900 flex items-center justify-center hover:bg-brand-red transition-colors text-white">
+                        <i data-lucide="facebook" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-gray-900 flex items-center justify-center hover:bg-brand-red transition-colors text-white">
+                        <i data-lucide="youtube" class="w-5 h-5"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-900 pt-8 flex flex-col md:flex-row justify-between items-center text-gray-500 text-sm">
+                <p>&copy; 2024 IronPulse Fitness. All rights reserved.</p>
+                <p class="mt-2 md:mt-0">Designed for Strength. Built for you.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/fake" target="_blank" rel="noopener noreferrer" class="fixed bottom-6 right-6 z-50 bg-[#25D366] text-white p-4 rounded-full shadow-[0_0_20px_rgba(37,211,102,0.4)] hover:scale-110 transition-transform flex items-center justify-center" aria-label="Chat on WhatsApp">
+        <svg viewBox="0 0 24 24" class="w-8 h-8 fill-current">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+    </a>
+
+    <!-- Application Script -->
+    <script>
+      // Initialize Lucide Icons
+      lucide.createIcons();
+
+      // Mobile Menu Toggle Logic
+      const btn = document.getElementById('mobile-menu-btn');
+      const menu = document.getElementById('mobile-menu');
+      const menuIcon = document.getElementById('menu-icon');
+      const closeIcon = document.getElementById('close-icon');
+      const links = document.querySelectorAll('.mobile-link');
+      const nav = document.getElementById('navbar');
+
+      // Function to toggle menu state
+      function toggleMenu() {
+        const isHidden = menu.classList.contains('hidden');
+        if (isHidden) {
+            menu.classList.remove('hidden');
+            menuIcon.classList.add('hidden');
+            closeIcon.classList.remove('hidden');
+            // Force navbar background when menu is open
+            nav.classList.add('bg-black/90', 'backdrop-blur-md', 'shadow-lg');
+            nav.classList.remove('bg-transparent', 'py-6');
+            nav.classList.add('py-4');
+        } else {
+            menu.classList.add('hidden');
+            menuIcon.classList.remove('hidden');
+            closeIcon.classList.add('hidden');
+            // Revert navbar background if at top of page
+            if (window.scrollY <= 50) {
+                nav.classList.remove('bg-black/90', 'backdrop-blur-md', 'py-4', 'shadow-lg');
+                nav.classList.add('bg-transparent', 'py-6');
+            }
+        }
+      }
+
+      btn.addEventListener('click', toggleMenu);
+
+      links.forEach(link => {
+          link.addEventListener('click', () => {
+              toggleMenu();
+          });
+      });
+
+      // Navbar Scroll Logic
+      window.addEventListener('scroll', () => {
+        // Only change style if menu is closed
+        if (menu.classList.contains('hidden')) {
+            if (window.scrollY > 50) {
+              nav.classList.add('bg-black/90', 'backdrop-blur-md', 'py-4', 'shadow-lg');
+              nav.classList.remove('bg-transparent', 'py-6');
+            } else {
+              nav.classList.remove('bg-black/90', 'backdrop-blur-md', 'py-4', 'shadow-lg');
+              nav.classList.add('bg-transparent', 'py-6');
+            }
+        }
+      });
+    </script>
+</body>
+</html>
